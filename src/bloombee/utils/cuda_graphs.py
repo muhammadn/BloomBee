@@ -9,6 +9,9 @@ def make_inference_graphed_callable(callable: callable, sample_args, num_warmup_
     if not cuda_graphs_enabled():
         return callable
     assert not isinstance(callable, torch.nn.Module)
+    if not all(isinstance(arg, torch.Tensor) and arg.is_cuda for arg in _tree_flatten(sample_args)[0]):
+        # CUDA graphs only exist on CUDA/ROCm devices; on CPU and MPS run the function eagerly.
+        return callable
     if torch.is_autocast_enabled() and torch.is_autocast_cache_enabled():
         raise RuntimeError(
             "make_graphed_callables does not support the autocast caching. Please set `cache_enabled=False`."
