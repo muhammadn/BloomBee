@@ -61,6 +61,7 @@ Running an LLM across decentralized GPUs is bottlenecked by inter-node bandwidth
   - [2. Start Worker Servers](#2-start-worker-servers)
   - [3. Run Inference](#3-run-inference)
 - [CLI Reference](#cli-reference)
+- [NVIDIA, AMD (ROCm) and Apple Silicon (MPS) Setup](README.gpu-backends.md)
 - [Environment Switches](README.environment-switches.md)
 - [Logging Reference](README.logging.md)
 - [Python API](#python-api)
